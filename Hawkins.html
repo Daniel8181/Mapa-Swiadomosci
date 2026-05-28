@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David R. Hawkins - Mapa Świadomości, Uwalnianie i Programowanie Umysłu</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --bg-light: #f8f9fa;
+            --text-dark: #333333;
+            --text-light: #666666;
+            
+            --level-enlightenment: #ffd700;
+            --level-peace: #c0c0c0;
+            --level-joy: #ff69b4;
+            --level-love: #ffb6c1;
+            --level-reason: #87ceeb;
+            --level-acceptance: #98fb98;
+            --level-willingness: #dda0dd;
+            --level-neutrality: #f0e68c;
+            --level-courage: #ffa500;
+            
+            --level-pride: #cd853f;
+            --level-anger: #cd5c5c;
+            --level-desire: #f4a460;
+            --level-fear: #a9a9a9;
+            --level-grief: #778899;
+            --level-apathy: #708090;
+            --level-guilt: #2f4f4f;
+            --level-shame: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin-top: 1.5rem;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Mapa Świadomości - Accordion */
+        .map-intro {
+            margin-bottom: 2rem;
+        }
+
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .accordion-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #ffffff;
+            cursor: pointer;
+            border-left: 8px solid;
+            transition: background-color 0.3s;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .accordion-header:hover {
+            background-color: #f1f5f9;
+        }
+
+        .accordion-header .level-num {
+            font-family: monospace;
+            background: rgba(0,0,0,0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease;
+            background-color: #fafafa;
+            padding: 0 20px;
+        }
+
+        .accordion-content.active {
+            padding: 20px;
+            max-height: 500px;
+            border-left: 8px solid var(--border-color);
+        }
+
+        .power-section { margin-bottom: 30px; }
+        .force-section { margin-top: 30px; border-top: 2px dashed #ccc; padding-top: 20px;}
+
+        .divider-text {
+            text-align: center;
+            color: var(--text-light);
+            font-style: italic;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        /* Grid dla procesów */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 8px;
+            border-top: 4px solid var(--secondary);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            transition: transform 0.2s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-card .icon-num {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .info-card h4 {
+            margin: 0 0 10px 0;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin: 0;
+            text-align: justify;
+        }
+        
+        .highlight-box {
+            background-color: #eef2f5;
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 2rem;
+            background: #f0f7fb;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border-left: 5px solid var(--secondary);
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 3rem 1rem; }
+            header h1 { font-size: 2.2rem; }
+            .container { padding: 1rem; }
+            section { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Psychologia Davida R. Hawkinsa</h1>
+        <p>Przewodnik po Mapie Poziomów Świadomości, sztuce uwalniania emocji oraz deprogramowaniu umysłu w drodze do wewnętrznego spokoju i samorozwoju.</p>
+    </header>
+
+    <div class="container">
+        <!-- WPROWADZENIE -->
+        <section>
+            <h2>Kim był dr David R. Hawkins?</h2>
+            <div class="intro-text">
+                <p><strong>Dr David R. Hawkins</strong> (1927–2012) był amerykańskim psychiatrą, lekarzem, naukowcem oraz nauczycielem duchowym. Znany jest przede wszystkim z opracowania <strong>Mapy Poziomów Świadomości</strong>, która łączy koncepcje z dziedziny fizyki kwantowej, kinezjologii, psychologii i duchowości.</p>
+                <p>W swojej pracy Hawkins wykazał, że ludzka świadomość może być mierzona na skali logarytmicznej od 1 do 1000. Jego głównym przesłaniem było to, że prawdziwa zmiana i samorozwój nie polegają na "walce" ze światem zewnętrznym, lecz na ewolucji własnego stanu świadomości (przejściu od <em>Siły</em> do <em>Mocy</em>).</p>
+            </div>
+            
+            <div class="quote">
+                "Zrozum, że wszystko, co widzisz w świecie zewnętrznym, jest jedynie projekcją twojego własnego poziomu świadomości." <br>
+                <strong>~ David R. Hawkins</strong>
+            </div>
+        </section>
+
+        <!-- MAPA ŚWIADOMOŚCI -->
+        <section>
+            <h2>Mapa Poziomów Świadomości</h2>
+            <p class="map-intro">Skala Hawkinsa (0-1000) dzieli stany emocjonalne na dwie główne kategorie: <strong>Moc (Power)</strong> oraz <strong>Siłę (Force)</strong>. Punktem zwrotnym jest poziom 200 (Odwaga). Kliknij poszczególne poziomy, aby dowiedzieć się o nich więcej.</p>
+
+            <div class="accordion">
+                <!-- Stany MOCY (Power) -->
+                <div class="power-section">
+                    <h3 style="text-align: center; color: #27ae60; margin-top:0;">MOC (Poziomy powyżej 200) - Energia budująca</h3>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-enlightenment); color: #b8860b;">
+                            <span>Oświecenie / Pokój / Radość</span>
+                            <span class="level-num">540 - 1000</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-enlightenment)">
+                            <p><strong>Emocja:</strong> Błogosławieństwo, Jedność. <br>
+                            Najwyższe stany ludzkiej świadomości. Dominująca bezwarunkowa miłość, brak poczucia oddzielenia od innych i głęboki, niewzruszony wewnętrzny spokój.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-love); color: #d81b60;">
+                            <span>Miłość</span>
+                            <span class="level-num">500</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-love)">
+                            <p><strong>Emocja:</strong> Cześć, Objawienie. <br>
+                            Nie miłość romantyczna (posiadająca), lecz stan bezwarunkowego wybaczenia, opiekuńczości i wspierania innych bez oczekiwania nagrody. Świat jest postrzegany jako łagodny.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-reason); color: #0288d1;">
+                            <span>Rozsądek (Intelekt)</span>
+                            <span class="level-num">400</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-reason)">
+                            <p><strong>Emocja:</strong> Zrozumienie. <br>
+                            Poziom nauki, medycyny i logiki. Zdolność do obiektywnego pojmowania złożonych danych. Wadą jest to, że sam intelekt nie potrafi rozwiązać problemów duchowych.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-acceptance); color: #388e3c;">
+                            <span>Akceptacja</span>
+                            <span class="level-num">350</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-acceptance)">
+                            <p><strong>Emocja:</strong> Przebaczenie. <br>
+                            Przestajesz obwiniać innych (rząd, szefa, partnera). Bierzesz pełną odpowiedzialność za swoje emocje i sytuację życiową.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-willingness); color: #8e44ad;">
+                            <span>Ochota / Optymizm</span>
+                            <span class="level-num">310</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-willingness)">
+                            <p><strong>Emocja:</strong> Nadzieja, Zaangażowanie. <br>
+                            Osoby na tym poziomie są życzliwe i chętne do pomocy. Praca nie jest ciężarem, a wpadki traktowane są jako lekcje.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-neutrality); color: #d4ac0d;">
+                            <span>Neutralność</span>
+                            <span class="level-num">250</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-neutrality)">
+                            <p><strong>Emocja:</strong> Zaufanie. <br>
+                            Stan braku desperackiego przywiązania do rezultatów. "Jeśli nie dostanę tej pracy, znajdę inną". Bardzo stabilny stan emocjonalny.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-courage); color: #e67e22; background-color: #fdf2e9;">
+                            <span>Odwaga (Punkt Przełomowy)</span>
+                            <span class="level-num">200</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-courage); background-color: #fdf2e9;">
+                            <p><strong>Emocja:</strong> Potwierdzenie. <br>
+                            <strong>Krytyczny poziom przejścia.</strong> Koniec postawy ofiary. Pojawia się energia do działania, a wyzwania są postrzegane jako stymulujące.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider-text">↓ Przejście poniżej 200 punktów to wejście w stany negatywne ↓</div>
+
+                <!-- Stany SIŁY (Force) -->
+                <div class="force-section">
+                    <h3 style="text-align: center; color: #c0392b; margin-top:0;">SIŁA (Poziomy poniżej 200) - Energia destrukcyjna</h3>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-pride); color: #d35400;">
+                            <span>Duma</span>
+                            <span class="level-num">175</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-pride)">
+                            <p><strong>Emocja:</strong> Pogarda. <br>
+                            Poziom bardzo niestabilny (łatwo przejść z dumy do wstydu po porażce). Opiera się na zewnętrznych warunkach (status, religia, racja) i prowadzi do arogancji.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-anger); color: #c0392b;">
+                            <span>Złość</span>
+                            <span class="level-num">150</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-anger)">
+                            <p><strong>Emocja:</strong> Nienawiść. <br>
+                            Niezaspokojone pożądanie rodzi frustrację i złość. Z jednej strony destrukcyjna, z drugiej złość może wyrwać człowieka z apatii, dając energię do buntu i zmiany.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-desire); color: #e67e22;">
+                            <span>Pożądanie / Żądza</span>
+                            <span class="level-num">125</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-desire)">
+                            <p><strong>Emocja:</strong> Pragnienie, Nienasycenie. <br>
+                            Poziom uzależnień i konsumpcjonizmu. Iluzja: "Kiedy będę to miał, dopiero będę szczęśliwy".</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-fear); color: #7f8c8d;">
+                            <span>Strach</span>
+                            <span class="level-num">100</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-fear)">
+                            <p><strong>Emocja:</strong> Niepokój. <br>
+                            Świat widziany jako niebezpieczne miejsce. Ciągłe martwienie się i paranoja ograniczająca wzrost.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" style="border-color: var(--level-guilt); color: #2c3e50;">
+                            <span>Żal, Apatia, Wina, Wstyd</span>
+                            <span class="level-num">20 - 75</span>
+                        </div>
+                        <div class="accordion-content" style="--border-color: var(--level-guilt)">
+                            <p><strong>Najniższe wibracje:</strong> <br>
+                            Żal (75): Smutek, tragizm.<br>
+                            Apatia (50): Brak nadziei, poczucie bycia ofiarą.<br>
+                            Wina (30): Potępienie, samobiczowanie.<br>
+                            Wstyd (20): Nienawiść do samego siebie. Prawie martwy energetycznie.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRAMOWANIE UMYSŁU (NOWA SEKCJA) -->
+        <section>
+            <h2>Programowanie i Deprogramowanie Umysłu</h2>
+            <p>Według dr. Hawkinsa umysł ludzki jest jak zaawansowany komputer bioenergetyczny. Oprogramowanie (przekonania, nawyki reagowania, lęki) zostało "wgrane" bez naszej świadomej zgody w procesie socjalizacji – przez rodzinę, szkołę, kulturę oraz media. Większość ludzi spędza życie operując na tym domyślnym, pełnym "wirusów" (fałszywych przekonań poniżej 200 na skali) systemie operacyjnym.</p>
+
+            <div class="highlight-box">
+                <strong>Główna zasada umysłu (wg Hawkinsa):</strong> <br>
+                <em>"To, co utrzymujesz w umyśle, ma tendencję do manifestowania się w fizycznym świecie. Umysł nie potrafi odróżnić prawdy od fałszu. Akceptuje jako prawdziwe to, w co zasilasz swoją uwagą i wiarą."</em>
+            </div>
+
+            <p>Proces samorozwoju polega na <strong>deprogramowaniu</strong> – usuwaniu starych, bezużytecznych programów ego (stłumionych emocji, przekonań, że "nie dam rady", "świat jest zły") i tworzeniu nowego paradygmatu za pomocą świadomych decyzji. Zobacz, jak to zrobić krok po kroku:</p>
+
+            <div class="grid-layout">
+                <!-- KROK 1 -->
+                <div class="info-card">
+                    <span class="icon-num">1</span>
+                    <h4 style="color: var(--level-reason);">Higiena Informacyjna (Filtracja)</h4>
+                    <p>Zanim wgrasz nowy program, musisz przestać wgrywać wirusy. Każda wiadomość telewizyjna, film pełen przemocy, plotki czy agresywna muzyka kodują Twój układ nerwowy na strach lub gniew (często poniżej 200). <strong>Zadanie:</strong> Stań się bezlitosnym strażnikiem bram swojego umysłu. Odłącz się od negatywnych kanałów informacyjnych i przestań angażować się w dramaty innych ludzi. Wprowadzaj do umysłu tylko to, co podnosi Cię na duchu (sztuka, piękno, nauka, inspiracja).</p>
+                </div>
+
+                <!-- KROK 2 -->
+                <div class="info-card">
+                    <span class="icon-num">2</span>
+                    <h4 style="color: var(--level-willingness);">Potęga Intencji (Nie Siła Woli)</h4>
+                    <p>Większość ludzi próbuje zmieniać życie "siłą woli" (z poziomu ego), zmuszając się do czegoś. Siła generuje tarcie i w końcu się wyczerpuje. Hawkins uczy zarządzania poprzez <strong>Intencję</strong>. Intencja to cicha, wewnętrzna decyzja, zgoda na określony kierunek bez desperackiego przywiązania. <strong>Zadanie:</strong> Wyraź intencję zmiany ("Decyduję się na zdrowie", "Wybieram spokój") i... odpuść parcie na natychmiastowy wynik. Poddaj tę intencję polu wyższej świadomości i po prostu rób swoje z poziomu neutralności (250).</p>
+                </div>
+
+                <!-- KROK 3 -->
+                <div class="info-card">
+                    <span class="icon-num">3</span>
+                    <h4 style="color: var(--level-acceptance);">Rekontekstualizacja (Zmiana Ramy)</h4>
+                    <p>Samo zdarzenie we Wszechświecie nie ma znaczenia – to nasz umysł nadaje mu "etykietę" i kontekst. Deszcz nie jest "zły", on po prostu pada. Utrata pracy może być tragedią (Strach, 100), albo wspaniałą szansą na znalezienie czegoś lepszego (Odwaga, 200). <strong>Zadanie:</strong> Świadomie zmieniaj kontekst (re-frame) negatywnych sytuacji. Pytaj siebie: <em>Czego mogę się z tego nauczyć? Jaki dar lub nową możliwość przynosi ta zmiana?</em> Zmiana ramy natychmiast przepina Twój mózg z trybu przetrwania w tryb twórczy.</p>
+                </div>
+                
+                <!-- KROK 4 -->
+                <div class="info-card">
+                    <span class="icon-num">4</span>
+                    <h4 style="color: var(--level-love);">Kwestionowanie Przekonań i Odinstalowanie</h4>
+                    <p>Wiele programów ego operuje z poziomu ukrytych korzyści (tzw. "soku"). Ego uwielbia "mieć rację", narzekać, być ofiarą – to daje mu złudne poczucie istnienia i kontroli. <strong>Zadanie:</strong> Kiedy złapiesz się na nawykowym narzekaniu lub lęku, zapytaj: <em>Dlaczego mój umysł chce w to wierzyć? Jaką "korzyść" mi to daje?</em> Gdy tylko zauważysz irracjonalność tego programu w świetle rozsądku, przestajesz go zasilać swoją uwagą. Odinstalowanie następuje samoczynnie poprzez uświadomienie fałszu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNIKA UWALNIANIA -->
+        <section>
+            <h2>Praktyka: Technika Uwalniania (Letting Go)</h2>
+            <p>Wyżej wymienione programowanie jest wspierane poprzez fundamentalne narzędzie Hawkinsa: <strong>Technikę Uwalniania</strong>. To fizyczny proces pozbywania się ładunku negatywnych emocji, który "skleja" w naszą podświadomość stare, niechciane programy.</p>
+            
+            <h3>Proces w 4 krokach:</h3>
+            <div class="grid-layout">
+                <div class="info-card" style="border-top-color: var(--level-neutrality);">
+                    <span class="icon-num">1</span>
+                    <h4>Zauważ Uczucie</h4>
+                    <p>Zwróć uwagę na to, co czujesz w ciele. Przestań oceniać to uczucie (np. "nie powinienem być zły"). Po prostu zaakceptuj, że ono tam jest, w tej właśnie chwili. Daj mu pełne prawo do istnienia.</p>
+                </div>
+                <div class="info-card" style="border-top-color: var(--level-neutrality);">
+                    <span class="icon-num">2</span>
+                    <h4>Ignoruj Myśli</h4>
+                    <p>To kluczowy krok! Myśli są tylko racjonalizacją uczucia. Nie analizuj <em>dlaczego</em> jesteś zły. Odpuść myślenie o historii, skup 100% uwagi na samym fizycznym doznaniu energii w ciele.</p>
+                </div>
+                <div class="info-card" style="border-top-color: var(--level-neutrality);">
+                    <span class="icon-num">3</span>
+                    <h4>Pozwól Mu Być</h4>
+                    <p>Nie walcz z uczuciem, nie próbuj go zmienić, nie opieraj się mu. Otwórz przed nim drzwi. Walka sprawia, że emocja narasta. Zgoda na jej istnienie pozwala jej swobodnie przepływać.</p>
+                </div>
+                <div class="info-card" style="border-top-color: var(--level-neutrality);">
+                    <span class="icon-num">4</span>
+                    <h4>Czekaj na Wygaśnięcie</h4>
+                    <p>Bądź ze stłumioną energią w ciele (ucisk w klatce, węzeł w żołądku), aż zacznie słabnąć. Kiedy odpuszczasz opór, energia emocji "wypala się" z czasem i znika, uwalniając cenną energię życiową.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee;">
+                <h3>Korzyści z regularnego Uwalniania i Deprogramowania:</h3>
+                <ul>
+                    <li><strong>Zatrzymanie wewnętrznego monologu:</strong> Ciągły, natrętny dialog w głowie zaczyna cichnąć, ponieważ nie jest już napędzany ciśnieniem stłumionych emocji.</li>
+                    <li><strong>Zmiana domyślnego "trybu":</strong> Przestajesz reagować na sytuacje automatycznym strachem, a zaczynasz odpowiadać z pozycji spokoju i neutralności.</li>
+                    <li><strong>Poprawa relacji:</strong> Gdy wyeliminujesz program "ja muszę mieć rację", Twoje relacje stają się oparte na współistnieniu, a nie na ciągłej walce.</li>
+                    <li><strong>Zdrowie psychosomatyczne:</strong> Uwolnienie chronicznego napięcia i stresu (poziomy Siły) pozwala ciału powrócić do naturalnego stanu samoleczenia i witalności.</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Logika akordeonu (rozwijanie i zwijanie poziomów na Mapie Świadomości)
+        document.addEventListener('DOMContentLoaded', () => {
+            const headers = document.querySelectorAll('.accordion-header');
+
+            headers.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const isActive = content.classList.contains('active');
+
+                    // Jeśli chcemy, by rozwijała się tylko 1 zakładka na raz:
+                    // document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('active'));
+
+                    if (isActive) {
+                        content.classList.remove('active');
+                    } else {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
